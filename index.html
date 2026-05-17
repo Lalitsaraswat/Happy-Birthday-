@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aachal Birthday Portal ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --bg0:#070611;
+      --bg1:#120b24;
+      --text: rgba(255,255,255,.94);
+      --muted: rgba(255,255,255,.7);
+      --glass: rgba(255,255,255,.06);
+      --glass2: rgba(255,255,255,.12);
+      --stroke: rgba(255,255,255,.16);
+      --pink:#ff4fd8;
+      --rose:#ff77b7;
+      --purple:#7c3aed;
+      --gold:#fbbf24;
+      --cyan:#22d3ee;
+    }
+
+    html,body{height:100%;}
+    body{
+      color: var(--text);
+      background:
+        radial-gradient(1200px 650px at 15% 10%, rgba(255,79,216,.18), transparent 55%),
+        radial-gradient(1000px 650px at 85% 20%, rgba(124,58,237,.24), transparent 60%),
+        radial-gradient(900px 650px at 40% 90%, rgba(34,211,238,.10), transparent 62%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+      font-feature-settings:"ss01";
+    }
+
+    /* ---------- Shared Visual Utilities ---------- */
+    .noise{
+      pointer-events:none;
+      position:fixed; inset:-30%;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      opacity:.06;
+      transform: translateZ(0);
+      animation: grain 8s steps(10) infinite;
+    }
+    @keyframes grain{
+      0%{ transform:translate3d(0,0,0) }
+      20%{ transform:translate3d(-2%,-3%,0) }
+      40%{ transform:translate3d(3%,1%,0) }
+      60%{ transform:translate3d(-4%,2%,0) }
+      80%{ transform:translate3d(2%,-2%,0) }
+      100%{ transform:translate3d(0,0,0) }
+    }
+
+    /* ---------- Stage 1: Dashboard lock screen ---------- */
+    .portal-scan{
+      background: linear-gradient(90deg, transparent 0%, rgba(251,191,36,.25) 18%, rgba(255,79,216,.18) 40%, transparent 70%);
+      background-size: 300% 100%;
+      animation: scan 2.2s ease-in-out infinite;
+    }
+    @keyframes scan{
+      0%{ background-position: 0% 50% }
+      50%{ background-position: 100% 50% }
+      100%{ background-position: 0% 50% }
+    }
+
+    .glitch{
+      position:relative;
+      text-shadow: 0 0 18px rgba(255,79,216,.22);
+    }
+    .glitch::before,
+    .glitch::after{
+      content: attr(data-text);
+      position:absolute;
+      left:0; top:0;
+      opacity:.35;
+      pointer-events:none;
+    }
+    .glitch::before{ transform: translate(2px,0); color: rgba(34,211,238,.9); clip-path: inset(0 0 50% 0); }
+    .glitch::after{ transform: translate(-2px,0); color: rgba(255,79,216,.9); clip-path: inset(50% 0 0 0); }
+    
+    .unlock-btn{
+      background: linear-gradient(135deg, rgba(255,77,216,1), rgba(124,58,237,1) 52%, rgba(251,191,36,1));
+      box-shadow: 0 14px 38px rgba(124,58,237,.28), 0 0 0 1px rgba(255,255,255,.08) inset;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .unlock-btn:hover{ transform: translateY(-1px) scale(1.01); filter: saturate(1.12); }
+    .unlock-btn:active{ transform: translateY(0) scale(.99); }
+
+    .pulse-ring{
+      position:absolute; inset:-2px;
+      border-radius: inherit;
+      border: 1px solid rgba(251,191,36,.35);
+      opacity:.0;
+      animation: ring 1.4s ease-out infinite;
+    }
+    @keyframes ring{
+      0%{ transform: scale(.98); opacity:0 }
+      30%{ opacity:.65 }
+      100%{ transform: scale(1.12); opacity:0 }
+    }
+
+    .shake{
+      animation: shake .38s linear both;
+    }
+    @keyframes shake{
+      0%{ transform: translate3d(0,0,0) }
+      25%{ transform: translate3d(2px,-1px,0) }
+      50%{ transform: translate3d(-2px,1px,0) }
+      75%{ transform: translate3d(1px,1px,0) }
+      100%{ transform: translate3d(0,0,0) }
+    }
+
+    .dissolve{
+      animation: dissolve .72s cubic-bezier(.16,.84,.22,1) both;
+    }
+    @keyframes dissolve{
+      0%{ opacity:1; filter: blur(0px) saturate(1) }
+      45%{ opacity:.7; filter: blur(2px) saturate(1.2) }
+      100%{ opacity:0; filter: blur(10px) saturate(1.3) }
+    }
+
+    .matrix-fall{
+      position:fixed; inset:0;
+      pointer-events:none;
+      background: radial-gradient(900px 600px at 50% 30%, rgba(124,58,237,.25), transparent 58%),
+                  linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.28));
+      opacity:0;
+      transition: opacity .2s ease;
+      z-index: 50;
+    }
+    .matrix-fall.show{ opacity:1; }
+    .matrix-text{
+      position:absolute;
+      inset:0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      letter-spacing:.14em;
+      font-size: 12px;
+      color: rgba(34,211,238,.35);
+      overflow:hidden;
+      opacity:.9;
+      transform: translateY(-20px);
+      animation: fall 1s ease-out both;
+    }
+    @keyframes fall{
+      0%{ filter: blur(0px); transform: translateY(-20px) }
+      100%{ filter: blur(1.5px); transform: translateY(20px) }
+    }
+
+    /* ---------- Stage 3: Canvas Particle Background ---------- */
+    #bgCanvas{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      width:100%;
+      height:100%;
+    }
+
+    /* ---------- Shared “reduce motion” ---------- */
+    @media (prefers-reduced-motion: reduce){
+      .noise{ animation:none !important; }
+      .portal-scan{ animation:none !important; }
+      .pulse-ring{ animation:none !important; }
+      .dissolve{ animation:none !important; }
+      .shake{ animation:none !important; }
+      .matrix-text{ animation:none !important; }
+    }
+
+    /* ---------- Stage 4: Folding card ---------- */
+    .fold-wrap{ perspective: 1100px; }
+    .fold-card{
+      transform-style: preserve-3d;
+      transition: transform .75s cubic-bezier(.2,.9,.2,1);
+      will-change: transform;
+    }
+    .fold-card.open{ transform: rotateX(10deg) rotateY(-12deg) translateY(-2px); }
+
+    .fold-front{
+      transform-origin: top;
+      transition: opacity .35s ease, transform .75s ease;
+      transform: translateY(0) rotateX(0deg);
+      opacity: 1;
+    }
+    .fold-card.open .fold-front{
+      opacity:0;
+      transform: translateY(-16px) rotateX(14deg);
+    }
+
+    .fold-back{
+      position:absolute; inset:0;
+      padding: 1.25rem;
+      opacity:0;
+      transform: translateY(16px);
+      transition: opacity .35s ease, transform .75s ease;
+      pointer-events:none;
+    }
+    .fold-card.open .fold-back{
+      opacity:1;
+      transform: translateY(0);
+      pointer-events:auto;
+    }
+
+    /* Polaroid tilt */
+    .tilt-card{
+      transform-style:preserve-3d;
+      transition: transform .12s ease;
+    }
+
+    /* Visualizer bar */
+    .viz-bar{ width: 100%; background: rgba(255,255,255,.08); border-radius: 999px; overflow:hidden; }
+    .viz-fill{ height: 100%; width: 20%; background: linear-gradient(180deg, rgba(255,79,216,.95), rgba(251,191,36,.85)); transform-origin: bottom; transform: scaleY(.1); }
+
+    /* Canvas+UI layering */
+    .stage-shell{ position:relative; z-index: 5; }
+
+    /* Smooth tab transition */
+    .tab-panel{ transition: opacity .35s ease, transform .6s cubic-bezier(.2,.9,.2,1); opacity:0; transform: translateY(10px); pointer-events:none; }
+    .tab-panel.active{ opacity:1; transform: translateY(0); pointer-events:auto; }
+
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Stage 2 overlay (matrix/glitch transition) -->
+  <div id="matrixOverlay" class="matrix-fall" aria-hidden="true">
+    <div id="matrixText" class="matrix-text"></div>
+  </div>
+
+  <!-- STAGE 1: Dashboard / Lock Screen -->
+  <section id="stage1" class="min-h-screen flex items-center justify-center p-4 stage-shell">
+    <div class="w-full max-w-3xl">
+      <div class="relative rounded-3xl bg-white/5 ring-1 ring-white/10 backdrop-blur p-6 sm:p-8 overflow-hidden">
+        <div class="absolute inset-0 portal-scan" style="opacity:.15"></div>
+
+        <div class="relative">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full bg-white/5 ring-1 ring-white/10 px-4 py-2">
+                <span class="text-lg">🗝️</span>
+                <span class="text-xs sm:text-sm text-white/75">System Access Portal</span>
+                <span class="text-xs sm:text-sm text-amber-300">/ Aachal</span>
+              </div>
+              <h1 class="glitch mt-4 text-3xl sm:text-4xl font-extrabold leading-tight" data-text="MEMORY LOADING…">
+                MEMORY LOADING…
+              </h1>
+              <p class="mt-3 text-sm sm:text-base text-white/70 leading-relaxed">
+                This birthday begins with a secret. Solve the tiny gate and unlock the celebration.
+              </p>
+            </div>
+
+            <div class="hidden sm:flex items-center justify-center rounded-2xl bg-white/5 ring-1 ring-white/10 p-4">
+              <div class="text-3xl">✨</div>
+            </div>
+          </div>
+
+          <!-- Loading bar -->
+          <div class="mt-7">
+            <div class="flex items-center justify-between">
+              <p class="text-xs text-white/65">Integrity Check</p>
+              <p id="integrityPct" class="text-xs text-amber-300">0%</p>
+            </div>
+            <div class="mt-2 h-3 rounded-full bg-white/5 ring-1 ring-white/10 overflow-hidden">
+              <div id="integrityBar" class="h-full rounded-full" style="width:0%; background: linear-gradient(90deg, rgba(255,79,216,.95), rgba(124,58,237,.92), rgba(251,191,36,.92));"></div>
+            </div>
+
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="text-xs px-3 py-1 rounded-full bg-white/5 ring-1 ring-white/10 text-white/70">Glitch-safe</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-white/5 ring-1 ring-white/10 text-white/70">Love-cipher</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-white/5 ring-1 ring-white/10 text-white/70">Heart-sync</span>
+            </div>
+          </div>
+
+          <!-- Puzzle -->
+          <div class="mt-8 rounded-2xl bg-white/5 ring-1 ring-white/10 backdrop-blur p-4 sm:p-5">
+            <p class="text-sm text-white/75">Enter the secret passcode to open Aachal’s portal</p>
+            <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+              <div class="sm:col-span-2">
+                <label class="text-xs text-white/60" for="passInput">Passcode</label>
+                <input id="passInput" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="e.g., 1218" class="mt-2 w-full rounded-xl bg-black/20 ring-1 ring-white/10 px-4 py-3 outline-none text-white placeholder:text-white/40" />
+              </div>
+              <div class="sm:col-span-1">
+                <label class="text-xs text-white/60">Quick Options</label>
+                <div class="mt-2 flex gap-2">
+                  <button class="opt-pill text-xs px-3 py-2 rounded-xl bg-white/5 ring-1 ring-white/10 text-white/75 hover:text-white hover:bg-white/10 transition" data-opt="1218">1218</button>
+                  <button class="opt-pill text-xs px-3 py-2 rounded-xl bg-white/5 ring-1 ring-white/10 text-white/75 hover:text-white hover:bg-white/10 transition" data-opt="0420">0420</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+              <p id="puzzleHint" class="text-xs text-white/55">Tip: The passcode is a love-memory date. (Try the options.)</p>
+              <div class="relative">
+                <div class="pulse-ring" aria-hidden="true"></div>
+                <button id="unlockBtn" class="unlock-btn relative w-full sm:w-auto px-6 py-3 rounded-2xl font-bold tracking-wide text-black">
+                  UNLOCK PORTAL
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <p id="unlockStatus" class="text-xs text-white/60">Awaiting interaction…</p>
+            </div>
+          </div>
+
+          <!-- tiny instruction -->
+          <div class="mt-6 text-xs text-white/50">
+            Clicking Unlock will trigger a magical transition + reveal the celebration.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 2/3/4: Grand Celebration (Tabs) -->
+  <main id="stageMain" class="hidden min-h-screen stage-shell">
+    <!-- Tab-like panels switching without refresh -->
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-10">
+      <!-- Tab bar -->
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <div class="flex items-center gap-3">
+          <div class="h-11 w-11 rounded-2xl bg-white/5 ring-1 ring-white/10 backdrop-blur flex items-center justify-center">🎂</div>
+          <div>
+            <p class="text-xs text-white/60">Aachal’s</p>
+            <h2 class="text-lg sm:text-xl font-semibold">Grand Celebration</h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button data-tab="hero" class="tabBtn px-4 py-2 rounded-xl bg-white/5 ring-1 ring-white/10 text-xs sm:text-sm text-white/75 hover:bg-white/10 transition">Main</button>
+          <button data-tab="gallery" class="tabBtn px-4 py-2 rounded-xl bg-white/5 ring-1 ring-white/10 text-xs sm:text-sm text-white/75 hover:bg-white/10 transition">Memories</button>
+          <button data-tab="gift" class="tabBtn px-4 py-2 rounded-xl bg-white/5 ring-1 ring-white/10 text-xs sm:text-sm text-white/75 hover:bg-white/10 transition">Message</button>
+        </div>
+      </div>
+
+      <!-- Panels -->
+      <div class="mt-10">
+        <!-- Hero panel -->
+        <section id="panel-hero" class="tab-panel active">
+          <div class="grid gap-8 lg:grid-cols-2 items-start">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full bg-white/5 ring-1 ring-white/10 px-4 py-2 backdrop-blur">
+                <span class="text-amber-300">★</span>
+                <span class="text-xs sm:text-sm text-white/75">Premium Birthday Canvas</span>
+                <span class="text-xs text-white/60">• live particles</span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-4">
+                <!-- 3D Cake Cutting-ish Emoji -->
+                <div class="relative">
+                  <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-rose-400/30 via-fuchsia-500/15 to-amber-300/20 blur-2xl" aria-hidden="true"></div>
+                  <div class="relative text-4xl sm:text-5xl leading-none drop-shadow-[0_18px_22px_rgba(0,0,0,.35)]">
+                    🍰✂️
+                  </div>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">
+                  <span class="block">Happy Birthday,</span>
+                  <span class="bg-gradient-to-r from-rose-300 via-fuchsia-300 to-amber-300 bg-clip-text text-transparent">Aachal!</span>
+                </h1>
+              </div>
+
+
+              <p class="mt-4 text-white/75 leading-relaxed max-w-xl text-sm sm:text-base">
+                Today is for the warmth you give, the courage you carry, and the quiet magic you bring to every moment.
+                May your year feel like soft light—safe, bright, and beautifully yours.
+              </p>
+
+              <div class="mt-7 grid sm:grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 backdrop-blur p-4">
+                  <p class="text-xs text-white/60">Countdown mood</p>
+                  <p class="text-base font-semibold mt-1">Unfolding your wishes…</p>
+                  <div class="mt-3 text-xs text-white/55">Tap “Message” tab for the full shayari.</div>
+                </div>
+                <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 backdrop-blur p-4">
+                  <p class="text-xs text-white/60">Surprise command</p>
+                  <p class="text-base font-semibold mt-1">Secondary link opening…</p>
+                  <div class="mt-3 text-xs text-white/55">(If blocked, you can open manually.)</div>
+                </div>
+              </div>
+
+              <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                <button id="openGiftCta" class="group px-6 py-3 rounded-2xl bg-gradient-to-r from-rose-400 to-amber-300 text-black font-bold shadow-lg shadow-rose-300/25 hover:shadow-rose-300/45 transition">
+                  Open the Message
+                  <span class="ml-2 group-hover:translate-x-0.5 inline-block">↴</span>
+                </button>
+                <a href="#" id="secondaryLink" class="hidden sm:inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-white/5 ring-1 ring-white/10 text-white/80 hover:bg-white/10 transition">
+                  Open Surprise Tab
+                </a>
+              </div>
+            </div>
+
+            <div class="relative">
+              <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-rose-400/18 via-fuchsia-500/10 to-amber-300/14 blur-2xl" aria-hidden="true"></div>
+              <div class="relative rounded-[2.2rem] bg-white/5 ring-1 ring-white/10 backdrop-blur p-5 sm:p-6 overflow-hidden">
+                <div class="absolute inset-0" style="background: radial-gradient(closest-side, rgba(251,191,36,.18), transparent 62%); opacity:.9"></div>
+
+                <div class="relative">
+                  <p class="text-xs text-white/60">Live Status</p>
+                  <div class="mt-2 flex items-center justify-between gap-4">
+                    <p class="text-sm sm:text-base font-semibold">Portal synchronized</p>
+                    <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 px-3 py-2">
+                      <span class="text-xl">🫶</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 grid grid-cols-3 gap-3">
+                    <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-3">
+                      <div class="text-2xl">💗</div>
+                      <div class="text-xs text-white/60 mt-1">Love</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-3">
+                      <div class="text-2xl">✨</div>
+                      <div class="text-xs text-white/60 mt-1">Magic</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-3">
+                      <div class="text-2xl">🎉</div>
+                      <div class="text-xs text-white/60 mt-1">Joy</div>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 rounded-2xl bg-white/5 ring-1 ring-white/10 p-4">
+                    <p class="text-xs text-white/60">Tip</p>
+                    <p class="text-sm font-semibold mt-1">Move your mouse to stir the dust.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Gallery panel -->
+        <section id="panel-gallery" class="tab-panel">
+          <div class="grid gap-6 lg:grid-cols-2">
+            <div>
+              <h3 class="text-2xl font-bold">Memories, Polaroid-Style</h3>
+              <p class="mt-2 text-white/70 text-sm sm:text-base leading-relaxed">
+                Add real photos later—these glass polaroids are ready. Hover to tilt them like tiny moments.
+              </p>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="text-xs px-3 py-1 rounded-full bg-white/5 ring-1 ring-white/10 text-white/70">Glass blur</span>
+                <span class="text-xs px-3 py-1 rounded-full bg-white/5 ring-1 ring-white/10 text-white/70">Soft tilt</span>
+                <span class="text-xs px-3 py-1 rounded-full bg-white/5 ring-1 ring-white/10 text-white/70">Neon glow</span>
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="polaroid tilt-card group relative rounded-3xl bg-white/5 ring-1 ring-white/10 backdrop-blur p-4" data-label="A Smile" data-color="rose">
+                <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-rose-400/25 to-fuchsia-500/10 ring-1 ring-white/10"></div>
+                <div class="mt-3">
+                  <p class="text-sm font-semibold">A Smile</p>
+                  <p class="text-xs text-white/60">placeholder</p>
+                </div>
+              </div>
+
+              <div class="polaroid tilt-card group relative rounded-3xl bg-white/5 ring-1 ring-white/10 backdrop-blur p-4" data-label="A Calm" data-color="gold">
+                <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-amber-300/22 to-rose-400/10 ring-1 ring-white/10"></div>
+                <div class="mt-3">
+                  <p class="text-sm font-semibold">A Calm</p>
+                  <p class="text-xs text-white/60">placeholder</p>
+                </div>
+              </div>
+
+              <div class="polaroid tilt-card group relative rounded-3xl bg-white/5 ring-1 ring-white/10 backdrop-blur p-4" data-label="A Dream" data-color="cyan">
+                <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-cyan-400/18 to-purple-500/10 ring-1 ring-white/10"></div>
+                <div class="mt-3">
+                  <p class="text-sm font-semibold">A Dream</p>
+                  <p class="text-xs text-white/60">placeholder</p>
+                </div>
+              </div>
+
+              <div class="polaroid tilt-card group relative rounded-3xl bg-white/5 ring-1 ring-white/10 backdrop-blur p-4" data-label="You" data-color="purple">
+                <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-purple-500/18 to-fuchsia-500/10 ring-1 ring-white/10"></div>
+                <div class="mt-3">
+                  <p class="text-sm font-semibold">You</p>
+                  <p class="text-xs text-white/60">placeholder</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Gift / Message panel -->
+        <section id="panel-gift" class="tab-panel">
+          <div class="grid gap-8 lg:grid-cols-2 items-start">
+            <div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold">A Card That Unfolds Into Feelings</h3>
+              <p class="mt-2 text-white/70 text-sm sm:text-base leading-relaxed">
+                Hover for the shimmer. Click to open the parchment. Read the wishes slowly—like a soft promise.
+              </p>
+
+
+            </div>
+
+            <!-- Folding card -->
+            <div class="relative">
+              <div class="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-rose-400/20 via-fuchsia-500/10 to-amber-300/15 blur-2xl" aria-hidden="true"></div>
+              <div class="relative rounded-[2.2rem] bg-white/5 ring-1 ring-white/10 backdrop-blur p-4 sm:p-6 overflow-hidden">
+                <div class="fold-wrap">
+                  <div id="foldCard" class="fold-card relative min-h-[420px]">
+                    <!-- Front -->
+                    <div class="fold-front absolute inset-0">
+                      <div class="relative h-full p-2 sm:p-3">
+                        <div class="rounded-[1.6rem] bg-gradient-to-tr from-white/10 to-white/0 ring-1 ring-white/10 p-5">
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <p class="text-xs text-white/60">To</p>
+                              <p class="text-xl sm:text-2xl font-extrabold mt-1">
+                                Aachal <span class="text-amber-300">♥</span>
+                              </p>
+                            </div>
+                            <div class="text-3xl">🎁</div>
+                          </div>
+
+                          <div class="mt-5 space-y-3">
+                            <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-4">
+                              <p class="text-sm font-semibold">Click to unfold</p>
+                              <p class="text-xs text-white/60 mt-1">The message is inside the paper veil.</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-4">
+                            <p class="text-sm font-semibold">Stay for the wishes</p>
+                            </div>
+                          </div>
+
+                          <div class="mt-6 flex items-center justify-between">
+                            <p class="text-xs text-white/55">Hover + click</p>
+                            <div class="rounded-xl bg-white/5 ring-1 ring-white/10 px-3 py-2 text-xs text-white/70">Open ↴</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Back (message) -->
+                    <div class="fold-back">
+                      <div class="rounded-[1.6rem] bg-gradient-to-b from-white/10 to-white/0 ring-1 ring-white/10 p-5 sm:p-6 h-full">
+                        <div class="flex items-start justify-between gap-4">
+                          <div>
+                            <p class="text-xs text-white/60">Happy Birthday</p>
+                            <h4 class="text-2xl sm:text-3xl font-extrabold leading-tight mt-1">
+                              Happy Birthday,
+                              <span class="block bg-gradient-to-r from-rose-300 via-fuchsia-300 to-amber-300 bg-clip-text text-transparent">Aachal!</span>
+                            </h4>
+                          </div>
+                          <div class="text-3xl">🥂</div>
+                        </div>
+
+                        <div class="mt-5">
+                          <p class="text-sm sm:text-base text-white/80 leading-relaxed">
+                            “May your name rest upon every pinnacle of success”
+                          </p>
+                          <p class="mt-3 text-sm text-white/75 leading-relaxed">
+                           May the world salute every step you take,.
+                          </p>
+
+                          <div class="mt-5 rounded-2xl bg-white/5 ring-1 ring-white/10 p-4">
+                            <p class="text-xs text-white/60">Shayari</p>
+                            <div class="mt-2 text-sm sm:text-base text-white/85 leading-relaxed">
+                              <p>May you face every challenge with unwavering courage,
+                                <br />
+                              </p>And I pray that even time bows down to your will one day." ✨
+                              <p class="mt-2">
+                                Tum jahan bhi kadam rakho,
+                                <br />
+                                Wahan khushiyan khud chal ke aati hain.
+                              </p>
+                            </div>
+                          </div>
+
+                          <div class="mt-5 rounded-2xl bg-gradient-to-r from-rose-400/15 via-fuchsia-500/10 to-amber-300/15 ring-1 ring-white/10 p-4">
+                            <p class="text-xs text-white/65">My promise</p>
+                            <p class="text-sm sm:text-base font-semibold mt-1">
+                              Jahan bhi ho, main tumhari khushi ke liye hamesha saath hoon.
+                            </p>
+                          </div>
+
+                          <div class="mt-5 flex flex-wrap gap-2">
+                            <span class="text-xs px-3 py-1 rounded-full bg-white/5 ring-1 ring-white/10 text-white/70">🌙 Soft vibes</span>
+                            <span class="text-xs px-3 py-1 rounded-full bg-white/5 ring-1 ring-white/10 text-white/70">🌸 Pure feelings</span>
+                            <span class="text-xs px-3 py-1 rounded-full bg-white/5 ring-1 ring-white/10 text-white/70">✨ Forever support</span>
+                          </div>
+                        </div>
+
+                        <div class="mt-6 flex items-center justify-between">
+                          <p class="text-xs text-white/55">Click to fold back (optional)</p>
+                          <button id="closeFold" class="px-4 py-2 rounded-xl bg-white/5 ring-1 ring-white/10 text-white/80 hover:bg-white/10 transition text-xs sm:text-sm">
+                            Close ↺
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="mt-12 text-center text-xs text-white/50">
+        we wish you Happy Birthday Aachal • One page • Many feelings
+      </footer>
+    </div>
+  </main>
+
+
+
+  <script>
+    /***********************************************************
+     * Multi-stage Birthday Portal (Single-file)
+     * - Stage 1: dashboard/puzzle unlock
+     * - Stage 2: magical transition + dynamic tab switching
+     * - Stage 3: canvas particle background (glowing stars + neon hearts)
+     * - Stage 4: 3D folding card + polaroid tilt + music controller + visualizer
+     ***********************************************************/
+
+    // ---------- Stage 1 dashboard logic ----------
+    const stage1 = document.getElementById('stage1');
+    const stageMain = document.getElementById('stageMain');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const passInput = document.getElementById('passInput');
+    const integrityBar = document.getElementById('integrityBar');
+    const integrityPct = document.getElementById('integrityPct');
+    const unlockStatus = document.getElementById('unlockStatus');
+    const puzzleHint = document.getElementById('puzzleHint');
+
+    const matrixOverlay = document.getElementById('matrixOverlay');
+    const matrixText = document.getElementById('matrixText');
+
+    // Change this to your own secret passcode
+    const SECRET = '1218';
+
+    // Quick options
+    document.querySelectorAll('[data-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        passInput.value = btn.getAttribute('data-opt');
+      });
+    });
+
+    // Integrity animation
+    let integrity = 0;
+    function tickIntegrity(){
+      const target = 92; // keep it near-complete
+      integrity += Math.random()*6;
+      if(integrity > target) integrity = target;
+      integrityBar.style.width = integrity + '%';
+      integrityPct.textContent = Math.floor(integrity) + '%';
+
+      if(integrity < target) requestAnimationFrame(tickIntegrity);
+    }
+    requestAnimationFrame(tickIntegrity);
+
+    // Build matrix characters
+    const CHARS = '01アイウエオカキクケコさしすせそ誕生日祝福❤ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    function fillMatrix(){
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cols = Math.max(12, Math.floor(w / 20));
+      const rows = Math.max(10, Math.floor(h / 18));
+
+      let out = '';
+      for(let r=0;r<rows;r++){
+        let line = '';
+        for(let c=0;c<cols;c++){
+          const idx = Math.floor(Math.random()*CHARS.length);
+          line += CHARS[idx];
+        }
+        out += line + '<br/>';
+      }
+      matrixText.innerHTML = out;
+    }
+
+    function celebrateTransition(){
+      // overlay
+      matrixOverlay.classList.add('show');
+      fillMatrix();
+
+      // glitch shake on stage1 container
+      stage1.classList.add('shake');
+
+      // Dissolve stage1
+      stage1.classList.add('dissolve');
+
+      // Switch panels after a moment
+      setTimeout(() => {
+        stage1.classList.add('hidden');
+        stage1.style.display = 'none';
+        stageMain.classList.remove('hidden');
+        stageMain.classList.add('block');
+        stageMain.scrollIntoView({behavior:'smooth', block:'start'});
+        // Auto-open Main (hero) tab right after unlock
+        setTimeout(() => switchTab('hero'), 0);
+
+
+        // remove overlay
+        setTimeout(() => {
+          matrixOverlay.classList.remove('show');
+          stage1.classList.remove('shake');
+          stage1.classList.remove('dissolve');
+        }, 900);
+      }, 520);
+    }
+
+    function unlock(){
+      const val = (passInput.value || '').trim();
+      if(!val){
+        unlockStatus.textContent = 'Enter passcode to proceed…';
+        puzzleHint.textContent = 'Try clicking one of the quick options.';
+        stage1.classList.add('shake');
+        setTimeout(()=>stage1.classList.remove('shake'), 420);
+        return;
+      }
+
+      if(val === SECRET){
+        unlockStatus.textContent = 'Access Granted. Initializing celebration…';
+        puzzleHint.textContent = 'One moment… unlocking the magic.';
+
+        // high-impact transition
+        celebrateTransition();
+
+        // Stage 2: multi-tab transition + attempt secondary link
+        setTimeout(() => {
+          switchTab('gift');
+
+          // Surprise tab:
+          // - Set link URL only.
+          // - When user clicks, show a message on the page first.
+          const secondaryURL = 'https://your-link-here.com';
+          const a = document.getElementById('secondaryLink');
+          if(a){
+            a.href = secondaryURL;
+            a.textContent = 'Open Surprise Tab ✓';
+
+
+            a.addEventListener('click', (ev) => {
+              ev.preventDefault();
+
+              const existing = document.getElementById('surpriseMsg');
+              if(existing) existing.remove();
+
+              const msg = document.createElement('div');
+              msg.id = 'surpriseMsg';
+              msg.className = 'fixed left-1/2 top-6 -translate-x-1/2 z-[999] px-4 py-3 rounded-2xl bg-black/60 ring-1 ring-white/15 backdrop-blur text-white text-xs sm:text-sm shadow-2xl max-w-[92vw] text-center';
+              msg.textContent = 'Brace yourself ✨ — 17 din mein aapke liye ek special surprise deliver hoga. 🎁🔥';
+              document.body.appendChild(msg);
+
+              setTimeout(() => {
+                // keep message only; do not open the external tab
+              }, 800);
+            }, { once: true });
+          }
+
+
+
+        }, 240);
+      } else {
+        unlockStatus.textContent = 'Access Denied. That passcode is not the right one.';
+        puzzleHint.textContent = 'Try 1218 or 0420, or change SECRET in the code.';
+        stage1.classList.add('shake');
+        setTimeout(()=>stage1.classList.remove('shake'), 420);
+      }
+    }
+
+    unlockBtn.addEventListener('click', unlock);
+    passInput.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') unlock();
+    });
+
+    // ---------- Tabs (Stage 2) ----------
+    const tabBtns = Array.from(document.querySelectorAll('.tabBtn'));
+    const panels = {
+      hero: document.getElementById('panel-hero'),
+      gallery: document.getElementById('panel-gallery'),
+      gift: document.getElementById('panel-gift')
+    };
+
+    function switchTab(name){
+      for(const k of Object.keys(panels)){
+        panels[k].classList.toggle('active', k === name);
+      }
+      // button active styling (simple)
+      tabBtns.forEach(b => {
+        const isActive = b.getAttribute('data-tab') === name;
+        b.classList.toggle('text-white', isActive);
+        b.classList.toggle('bg-white/10', isActive);
+        b.classList.toggle('text-white/75', !isActive);
+      });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.getAttribute('data-tab'));
+      });
+    });
+
+    // Auto-open Main tab when site loads
+    function autoOpenMainTab(){
+      switchTab('hero');
+
+      // ensure button highlight (some browsers may not repaint instantly)
+      const mainBtn = tabBtns.find(b => b.getAttribute('data-tab') === 'hero');
+      if(mainBtn){
+        mainBtn.click();
+        // revert back to desired state without toggling issues
+        setTimeout(() => switchTab('hero'), 0);
+      }
+    }
+
+    window.addEventListener('load', autoOpenMainTab);
+    // fallback calls
+    setTimeout(autoOpenMainTab, 50);
+    setTimeout(autoOpenMainTab, 250);
+
+
+
+
+    document.getElementById('openGiftCta')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab('gift');
+      document.getElementById('foldCard')?.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+
+    // ---------- Stage 3: Canvas particles + mouse fairy dust ----------
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let W=0, H=0, dpr=1;
+
+    const pointer = { x: 0.5, y: 0.5, vx:0, vy:0, active:false, lastX:0, lastY:0 };
+
+    function resize(){
+      dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      W = canvas.clientWidth = window.innerWidth;
+      H = canvas.clientHeight = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    window.addEventListener('resize', resize);
+
+    // Create particles
+    const particles = [];
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    function spawn(){
+      // stars
+      for(let i=0;i<120;i++){
+        particles.push({
+          x: rand(0,W),
+          y: rand(0,H),
+          r: rand(.7,2.2),
+          vx: rand(-.25,.25),
+          vy: rand(-.18,.18),
+          a: rand(.25,.75),
+          hue: [330, 48, 268, 195][Math.floor(Math.random()*4)],
+          kind: 'star',
+          tw: rand(0.01,0.05)
+        });
+      }
+      // hearts/neon
+      for(let i=0;i<40;i++){
+        particles.push({
+          x: rand(0,W),
+          y: rand(0,H),
+          r: rand(2.0,4.4),
+          vx: rand(-.12,.12),
+          vy: rand(-.12,.12),
+          a: rand(.15,.55),
+          hue: [330, 48, 268][Math.floor(Math.random()*3)],
+          kind: 'heart',
+          tw: rand(0.01,0.05)
+        });
+      }
+    }
+
+    function drawHeart(x,y,size,alpha,hue){
+      // simple parametric heart
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x,y);
+      ctx.rotate(Math.sin((x+y)*0.001)*0.08);
+      ctx.fillStyle = `hsla(${hue}, 95%, 65%, ${alpha})`;
+      ctx.shadowColor = `hsla(${hue}, 95%, 60%, ${alpha})`;
+      ctx.shadowBlur = 18;
+
+      const s = size;
+      ctx.beginPath();
+      for(let t=0;t<=Math.PI*2+0.01;t+=0.2){
+        // heart equation
+        const px = 16 * Math.pow(Math.sin(t),3);
+        const py = 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t);
+        ctx.lineTo(px/18*s, -py/18*s);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animate(){
+      ctx.clearRect(0,0,W,H);
+
+      // Pointer hearts (when you move mouse)
+
+      if(pointer.active){
+        const dx = (pointer.x*W - pointer.lastX);
+        const dy = (pointer.y*H - pointer.lastY);
+        const speed = Math.sqrt(dx*dx + dy*dy);
+
+        // Spawn small hearts on movement
+        const count = Math.max(1, Math.min(5, Math.floor(speed * 0.02)));
+        for(let k=0;k<count;k++){
+          const x = pointer.x*W + rand(-10,10);
+          const y = pointer.y*H + rand(-10,10);
+          const hue = Math.random() < 0.5 ? 330 : 48;
+          const a = Math.min(0.42, 0.12 + speed*0.004);
+          const s = rand(1.6, 3.6);
+          drawHeart(x, y, s, a, hue);
+        }
+      }
+
+
+      for(const p of particles){
+        // Twinkle
+        p.a += Math.sin((p.x+p.y)*0.001 + p.tw)*0.002;
+        p.a = Math.max(0.06, Math.min(0.95, p.a));
+
+        // drift
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // soft wrap
+        if(p.x < -20) p.x = W+20;
+        if(p.x > W+20) p.x = -20;
+        if(p.y < -20) p.y = H+20;
+        if(p.y > H+20) p.y = -20;
+
+        if(p.kind === 'star'){
+          const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*6);
+          g.addColorStop(0, `hsla(${p.hue}, 95%, 70%, ${p.a})`);
+          g.addColorStop(1, `hsla(${p.hue}, 95%, 60%, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x,p.y,p.r*2.2,0,Math.PI*2);
+          ctx.fill();
+        } else {
+          drawHeart(p.x,p.y,p.r,p.a,p.hue);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    function onMove(e){
+      pointer.active = true;
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      pointer.x = Math.max(0, Math.min(1, x));
+      pointer.y = Math.max(0, Math.min(1, y));
+      pointer.lastX = pointer.x*W;
+      pointer.lastY = pointer.y*H;
+    }
+
+    window.addEventListener('mousemove', onMove, {passive:true});
+    window.addEventListener('touchmove', (e)=>{
+      if(!e.touches || !e.touches[0]) return;
+      const t = e.touches[0];
+      onMove({clientX:t.clientX, clientY:t.clientY});
+    }, {passive:true});
+
+    // ---------- Stage 4: Folding card ----------
+    const foldCard = document.getElementById('foldCard');
+    const closeFold = document.getElementById('closeFold');
+
+    function toggleFold(force){
+      const isOpen = foldCard.classList.contains('open');
+      const next = typeof force === 'boolean' ? force : !isOpen;
+      foldCard.classList.toggle('open', next);
+      // Small burst confetti when opening
+      if(next) popConfetti(0.6, 26);
+    }
+
+    foldCard?.addEventListener('click', () => toggleFold());
+    closeFold?.addEventListener('click', (e) => { e.stopPropagation(); toggleFold(false); });
+
+    // ---------- Confetti (DOM) ----------
+    const confettiLayer = document.createElement('div');
+    confettiLayer.setAttribute('aria-hidden','true');
+    confettiLayer.style.position = 'fixed';
+    confettiLayer.style.inset = '0';
+    confettiLayer.style.pointerEvents = 'none';
+    confettiLayer.style.zIndex = '60';
+    document.body.appendChild(confettiLayer);
+
+    function popConfetti(xNorm=0.5, intensity=24){
+      const colors = ['#fbbf24','#ff4fd8','#7c3aed','#22d3ee','#fb7185','#60a5fa','#f472b6'];
+      const frag = document.createDocumentFragment();
+      for(let i=0;i<intensity;i++){
+        const d = document.createElement('div');
+        const w = rand(6,10);
+        const h = rand(10,16);
+        d.style.position = 'absolute';
+        d.style.width = w + 'px';
+        d.style.height = h + 'px';
+        d.style.left = (xNorm*window.innerWidth + rand(-40,40)) + 'px';
+        d.style.top = (window.innerHeight*0.2 + rand(-30,30)) + 'px';
+        d.style.background = colors[Math.floor(Math.random()*colors.length)];
+        d.style.borderRadius = '3px';
+        d.style.opacity = '0';
+        d.style.transform = 'translate3d(0,0,0) rotate(0deg)';
+        d.style.boxShadow = '0 10px 25px rgba(0,0,0,.18)';
+
+        const dur = rand(0.8,1.3);
+        const drift = rand(-220,220);
+        const spin = rand(-240,240);
+        const yFall = rand(window.innerHeight*0.6, window.innerHeight*0.9);
+
+        d.animate([
+          {opacity:0, transform:`translate3d(0,-10px,0) rotate(0deg)`},
+          {opacity:1, offset:0.15, transform:`translate3d(${drift*0.25}px,-5px,0) rotate(${spin*0.2}deg)`},
+          {opacity:0, offset:1, transform:`translate3d(${drift}px,${yFall}px,0) rotate(${spin}deg)`}
+        ], {duration: dur*1000, easing:'cubic-bezier(.2,.9,.2,1)'});
+
+        setTimeout(()=>d.remove(), dur*1000 + 60);
+        frag.appendChild(d);
+      }
+      confettiLayer.appendChild(frag);
+    }
+
+    // ---------- Polaroid tilt ----------
+    const tiltCards = Array.from(document.querySelectorAll('.tilt-card'));
+
+    function handleTilt(card, e){
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rotY = (px - 0.5) * 18;
+      const rotX = -(py - 0.5) * 14;
+      card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-2px)`;
+    }
+
+    function resetTilt(card){
+      card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+    }
+
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e)=>handleTilt(card,e));
+      card.addEventListener('mouseleave', ()=>resetTilt(card));
+      card.addEventListener('touchstart', (e)=>{
+        const t = e.touches[0];
+        if(!t) return;
+        handleTilt(card, {clientX:t.clientX, clientY:t.clientY});
+      }, {passive:true});
+      card.addEventListener('touchend', ()=>resetTilt(card));
+    });
+
+
+
+    // ---------- Start canvas even before unlock ----------
+    resize();
+    spawn();
+    animate();
+
+    // Small auto-hint for interaction
+    // stage1 integrity continues; unlock triggers stageMain
+
+  </script>
+</body>
+</html>
+
